@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lernwoche</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --blue: #2563eb;
+      --blue-soft: #eaf1ff;
+      --border: #dbe3ef;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1847b8, #2563eb);
+      color: white;
+      padding: 54px 20px 42px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 40px;
+    }
+
+    .hero p {
+      margin: 0;
+      opacity: 0.95;
+      font-size: 18px;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 30px 18px 60px;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 28px;
+    }
+
+    .section-note {
+      color: var(--muted);
+      margin: -4px 0 18px;
+      line-height: 1.5;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 34px;
+    }
+
+    .card {
+      border: none;
+      border-radius: var(--radius);
+      background: var(--card);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 35px rgba(15, 23, 42, 0.12);
+    }
+
+    .card.active {
+      outline: 3px solid var(--blue);
+    }
+
+    .card-image-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #dbeafe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-image-placeholder {
+      color: #35549a;
+      font-size: 14px;
+      padding: 16px;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .card-content {
+      padding: 18px;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .card-subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .panel {
+      background: var(--card);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 26px;
+      margin-bottom: 34px;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 7px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .detail-box {
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 16px;
+      border: 1px solid #edf1f7;
+    }
+
+    .detail-box h4 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: #374151;
+    }
+
+    .detail-box p,
+    .detail-box ul {
+      margin: 0;
+      color: #4b5563;
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    .detail-box ul {
+      padding-left: 18px;
+    }
+
+    .editor {
+      border-top: 1px solid #e5e7eb;
+      padding-top: 20px;
+    }
+
+    .editor h3 {
+      margin: 0 0 14px;
+    }
+
+    .editor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: bold;
+      color: #374151;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    button.action {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .save-btn {
+      background: var(--blue);
+      color: white;
+    }
+
+    .reset-btn {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .ghost-btn {
+      background: #eef2ff;
+      color: #1e3a8a;
+    }
+
+    .calendar-toolbar {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr auto;
+      gap: 12px;
+      margin-bottom: 18px;
+      align-items: end;
+    }
+
+    .calendar-layout {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 18px;
+    }
+
+    .calendar-editor,
+    .calendar-view {
+      background: #f8fafc;
+      border: 1px solid #e9eef6;
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .small-note {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+      margin-top: 4px;
+    }
+
+    .calendar-editor textarea {
+      min-height: 540px;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(170px, 1fr));
+      gap: 14px;
+      align-items: start;
+      overflow-x: auto;
+    }
+
+    .day-column {
+      background: white;
+      border-radius: 16px;
+      border: 1px solid #ebf0f7;
+      min-height: 200px;
+      padding: 14px;
+    }
+
+    .day-column h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      background: white;
+      padding-bottom: 6px;
+    }
+
+    .event {
+      background: var(--blue-soft);
+      border-left: 4px solid var(--blue);
+      border-radius: 12px;
+      padding: 10px 11px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .event strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 13px;
+    }
+
+    .event .meta {
+      color: #4b5563;
+      font-size: 12px;
+      margin-top: 3px;
+    }
+
+    .event .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: bold;
+      background: #dbeafe;
+      color: #1d4ed8;
+      border-radius: 999px;
+      padding: 4px 8px;
+      margin-top: 8px;
+    }
+
+    .summary-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .summary-card {
+      background: white;
+      border: 1px solid #ebf0f7;
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .summary-card .number {
+      font-size: 26px;
+      font-weight: bold;
+      color: #1d4ed8;
+      margin-bottom: 4px;
+    }
+
+    .summary-card .label {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 1080px) {
+      .calendar-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 850px) {
+      .calendar-toolbar {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 30px;
+      }
+
+      .container {
+        padding: 22px 12px 40px;
+      }
+
+      .panel {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <h1>Lernwoche 2026</h1>
+    <p>Interaktive Übersicht zu Schulungen, Themen und Wochenplan</p>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2>Schulungsthemen</h2>
+      <p class="section-note">Die Kacheln sind anklickbar. Jede Kachel kann ein eigenes Bild bekommen. Bilder werden automatisch auf ein einheitliches Format zugeschnitten.</p>
+      <div class="cards" id="cardsContainer"></div>
+    </section>
+
+    <section class="panel" id="detailsPanel">
+      <div class="panel-header">
+        <div>
+          <div class="badge">Schulungsdetails</div>
+          <h2 id="detailTitle">Titel</h2>
+        </div>
+        <div class="hint">Du kannst Bildlinks verwenden oder direkt ein Bild von deinem Computer auswählen.</div>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-box">
+          <h4>Beschreibung</h4>
+          <p id="detailDescription"></p>
+        </div>
+        <div class="detail-box">
+          <h4>Zielgruppe</h4>
+          <p id="detailTarget"></p>
+        </div>
+        <div class="detail-box">
+          <h4>Dauer</h4>
+          <p id="detailDuration"></p>
+        </div>
+        <div class="detail-box">
+          <h4>Inhalte</h4>
+          <ul id="detailTopics"></ul>
+        </div>
+      </div>
+
+      <div class="editor">
+        <h3>Schulung bearbeiten</h3>
+        <div class="editor-grid">
+          <div class="field">
+            <label for="titleInput">Titel</label>
+            <input id="titleInput" type="text" />
+          </div>
+          <div class="field">
+            <label for="subtitleInput">Text auf der Kachel</label>
+            <input id="subtitleInput" type="text" />
+          </div>
+          <div class="field">
+            <label for="targetInput">Zielgruppe</label>
+            <input id="targetInput" type="text" />
+          </div>
+          <div class="field">
+            <label for="durationInput">Dauer</label>
+            <input id="durationInput" type="text" />
+          </div>
+          <div class="field" style="grid-column: 1 / -1;">
+            <label for="imageInput">Bild-URL für die Kachel</label>
+            <input id="imageInput" type="text" placeholder="z. B. https://.../bild.jpg" />
+            <div class="small-note">Optional: Du kannst weiterhin auch einen Bildlink verwenden.</div>
+          </div>
+          <div class="field" style="grid-column: 1 / -1;">
+            <label for="imageFileInput">Bild direkt aus Datei auswählen</label>
+            <input id="imageFileInput" type="file" accept="image/*" />
+            <div class="small-note">Das Bild wird automatisch in die Kachel eingepasst.</div>
+          </div>
+          <div class="field" style="grid-column: 1 / -1;">
+            <label for="descriptionInput">Beschreibung</label>
+            <textarea id="descriptionInput"></textarea>
+          </div>
+          <div class="field" style="grid-column: 1 / -1;">
+            <label for="topicsInput">Inhalte / Stichpunkte (eine Zeile = ein Punkt)</label>
+            <textarea id="topicsInput"></textarea>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button class="action save-btn" id="saveTrainingBtn">Änderungen speichern</button>
+          <button class="action reset-btn" id="resetTrainingBtn">Zurücksetzen</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <div class="badge">Wochenkalender</div>
+          <h2>Übersicht für viele Schulungen</h2>
+        </div>
+        <div class="hint">Links bearbeitest du alle Termine. Rechts siehst du die kompakte Wochenansicht. Beim Tagesfilter wird nur der gewählte Tag angezeigt.</div>
+      </div>
+
+      <div class="calendar-toolbar">
+        <div class="field">
+          <label for="searchInput">Termine suchen</label>
+          <input id="searchInput" type="text" placeholder="z. B. Sales, Communication, Raum A" />
+        </div>
+        <div class="field">
+          <label for="dayFilter">Tag filtern</label>
+          <select id="dayFilter">
+            <option value="alle">Alle Tage</option>
+            <option value="Montag">Montag</option>
+            <option value="Dienstag">Dienstag</option>
+            <option value="Mittwoch">Mittwoch</option>
+            <option value="Donnerstag">Donnerstag</option>
+            <option value="Freitag">Freitag</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="topicFilter">Thema filtern</label>
+          <select id="topicFilter">
+            <option value="alle">Alle Themen</option>
+          </select>
+        </div>
+        <div class="field">
+          <button class="action ghost-btn" id="loadDemoBtn" style="margin-top: 24px;">Demo mit vielen Terminen laden</button>
+        </div>
+      </div>
+
+      <div class="summary-bar" id="summaryBar"></div>
+
+      <div class="calendar-layout">
+        <div class="calendar-editor">
+          <label for="calendarInput">Kalenderdaten bearbeiten</label>
+          <div class="small-note">Eine Zeile = ein Termin. Format: Tag | Uhrzeit | Titel | Raum | Thema</div>
+          <textarea id="calendarInput"></textarea>
+          <div class="button-row">
+            <button class="action save-btn" id="saveCalendarBtn">Kalender speichern</button>
+            <button class="action reset-btn" id="resetCalendarBtn">Zurücksetzen</button>
+          </div>
+        </div>
+
+        <div class="calendar-view">
+          <div class="week-grid" id="calendarGrid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const trainings = [
+      {
+        title: 'Sales Basics',
+        subtitle: 'Grundlagen für einen starken Einstieg in den Vertrieb.',
+        image: '',
+        description: 'Diese Schulung vermittelt die wichtigsten Grundlagen für erfolgreiche Verkaufsgespräche und einen sicheren Auftritt im Kundenkontakt.',
+        target: 'Neue Mitarbeitende im Vertrieb',
+        duration: '1,5 Stunden',
+        topics: ['Rolle im Vertrieb', 'Kundenbedürfnisse verstehen', 'Gesprächsstruktur', 'Erste Argumentationstechniken']
+      },
+      {
+        title: 'Negotiation Skills',
+        subtitle: 'Mehr Sicherheit in Preis- und Verhandlungssituationen.',
+        image: '',
+        description: 'Hier lernen Teilnehmende, Verhandlungen strukturiert zu führen und souverän mit Einwänden umzugehen.',
+        target: 'Sales Teams und Key Account Rollen',
+        duration: '2 Stunden',
+        topics: ['Verhandlungsphasen', 'Einwandbehandlung', 'Preisargumentation', 'Praxisnahe Rollenspiele']
+      },
+      {
+        title: 'Customer Communication',
+        subtitle: 'Professionell und klar im Austausch mit Kundinnen und Kunden.',
+        image: '',
+        description: 'Die Schulung stärkt die kommunikative Wirkung in Kundengesprächen, Meetings und im schriftlichen Austausch.',
+        target: 'Vertrieb, Service und Kundenkontakt',
+        duration: '2 Stunden',
+        topics: ['Fragetechniken', 'Aktives Zuhören', 'Klar kommunizieren', 'Schwierige Gespräche meistern']
+      },
+      {
+        title: 'Product Knowledge',
+        subtitle: 'Mehr Sicherheit im Umgang mit Produktinformationen.',
+        image: '',
+        description: 'Dieses Training unterstützt dabei, Produktvorteile klar und verständlich für unterschiedliche Zielgruppen zu vermitteln.',
+        target: 'Sales und Produktspezialisten',
+        duration: '2 Stunden',
+        topics: ['Produktnutzen erklären', 'Anwendungsbeispiele', 'Abgrenzung zum Wettbewerb', 'Typische Kundenfragen']
+      },
+      {
+        title: 'Market Strategy',
+        subtitle: 'Strategischer Blick auf Märkte, Kunden und Chancen.',
+        image: '',
+        description: 'Die Teilnehmenden erhalten einen strukturierten Überblick über Marktmechanismen, Positionierung und relevante Zielgruppen.',
+        target: 'Führungskräfte und erfahrene Sales Rollen',
+        duration: '2,5 Stunden',
+        topics: ['Marktanalyse', 'Zielgruppendenken', 'Wettbewerbsbetrachtung', 'Strategische Ableitungen']
+      },
+      {
+        title: 'Case Study Workshop',
+        subtitle: 'Lernen anhand realistischer Praxisfälle.',
+        image: '',
+        description: 'Im Workshop werden konkrete Fallsituationen bearbeitet, diskutiert und in gemeinsame Lösungsansätze übersetzt.',
+        target: 'Gemischte Trainingsgruppen',
+        duration: '1,5 Stunden',
+        topics: ['Praxisfälle', 'Gruppenarbeit', 'Präsentation der Ergebnisse', 'Transfer in den Alltag']
+      }
+    ];
+
+    const originalTrainings = JSON.parse(JSON.stringify(trainings));
+
+    const calendarEvents = [
+      { day: 'Montag', time: '09:00 – 10:30', title: 'Sales Basics', room: 'Raum A101', topic: 'Sales' },
+      { day: 'Montag', time: '11:00 – 12:30', title: 'Negotiation Skills', room: 'Raum A102', topic: 'Sales' },
+      { day: 'Montag', time: '14:00 – 15:30', title: 'Customer Communication', room: 'Raum B201', topic: 'Communication' },
+      { day: 'Dienstag', time: '09:00 – 11:00', title: 'Product Knowledge', room: 'Raum C110', topic: 'Product' },
+      { day: 'Dienstag', time: '13:00 – 15:00', title: 'Case Study Workshop', room: 'Raum B204', topic: 'Workshop' },
+      { day: 'Mittwoch', time: '10:00 – 12:00', title: 'Market Strategy', room: 'Raum A207', topic: 'Strategy' },
+      { day: 'Donnerstag', time: '09:30 – 11:30', title: 'Customer Communication', room: 'Raum B204', topic: 'Communication' },
+      { day: 'Freitag', time: '09:00 – 11:00', title: 'Review & Feedback', room: 'Raum D301', topic: 'Review' }
+    ];
+
+    const originalCalendarEvents = JSON.parse(JSON.stringify(calendarEvents));
+    const weekdays = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag'];
+
+    const cardsContainer = document.getElementById('cardsContainer');
+    const detailTitle = document.getElementById('detailTitle');
+    const detailDescription = document.getElementById('detailDescription');
+    const detailTarget = document.getElementById('detailTarget');
+    const detailDuration = document.getElementById('detailDuration');
+    const detailTopics = document.getElementById('detailTopics');
+
+    const titleInput = document.getElementById('titleInput');
+    const subtitleInput = document.getElementById('subtitleInput');
+    const imageInput = document.getElementById('imageInput');
+    const imageFileInput = document.getElementById('imageFileInput');
+    const targetInput = document.getElementById('targetInput');
+    const durationInput = document.getElementById('durationInput');
+    const descriptionInput = document.getElementById('descriptionInput');
+    const topicsInput = document.getElementById('topicsInput');
+    const saveTrainingBtn = document.getElementById('saveTrainingBtn');
+    const resetTrainingBtn = document.getElementById('resetTrainingBtn');
+
+    const calendarInput = document.getElementById('calendarInput');
+    const calendarGrid = document.getElementById('calendarGrid');
+    const saveCalendarBtn = document.getElementById('saveCalendarBtn');
+    const resetCalendarBtn = document.getElementById('resetCalendarBtn');
+    const searchInput = document.getElementById('searchInput');
+    const dayFilter = document.getElementById('dayFilter');
+    const topicFilter = document.getElementById('topicFilter');
+    const summaryBar = document.getElementById('summaryBar');
+    const loadDemoBtn = document.getElementById('loadDemoBtn');
+
+    let selectedIndex = 0;
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/\"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function renderCards() {
+      cardsContainer.innerHTML = '';
+
+      trainings.forEach((training, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'card' + (index === selectedIndex ? ' active' : '');
+
+        const imageHtml = training.image
+          ? `<img class="card-image" src="${escapeHtml(training.image)}" alt="${escapeHtml(training.title)}">`
+          : `<div class="card-image-placeholder">Kein Bild hinterlegt<br>Hier kann später ein Schulungsbild eingefügt werden.</div>`;
+
+        button.innerHTML = `
+          <div class="card-image-wrap">${imageHtml}</div>
+          <div class="card-content">
+            <div class="card-title">${escapeHtml(training.title)}</div>
+            <div class="card-subtitle">${escapeHtml(training.subtitle)}</div>
+          </div>
+        `;
+
+        button.addEventListener('click', () => {
+          selectedIndex = index;
+          renderCards();
+          showDetails(index);
+        });
+
+        cardsContainer.appendChild(button);
+      });
+    }
+
+    function showDetails(index) {
+      const training = trainings[index];
+      detailTitle.textContent = training.title;
+      detailDescription.textContent = training.description;
+      detailTarget.textContent = training.target;
+      detailDuration.textContent = training.duration;
+
+      detailTopics.innerHTML = '';
+      training.topics.forEach(topic => {
+        const li = document.createElement('li');
+        li.textContent = topic;
+        detailTopics.appendChild(li);
+      });
+
+      titleInput.value = training.title;
+      subtitleInput.value = training.subtitle;
+      imageInput.value = training.image && training.image.startsWith('http') ? training.image : '';
+      imageFileInput.value = '';
+      targetInput.value = training.target;
+      durationInput.value = training.duration;
+      descriptionInput.value = training.description;
+      topicsInput.value = training.topics.join('\n');
+    }
+
+    saveTrainingBtn.addEventListener('click', () => {
+      const current = trainings[selectedIndex];
+      current.title = titleInput.value.trim() || 'Ohne Titel';
+      current.subtitle = subtitleInput.value.trim() || 'Keine Kurzbeschreibung';
+      if (imageInput.value.trim()) current.image = imageInput.value.trim();
+      current.target = targetInput.value.trim() || 'Keine Zielgruppe';
+      current.duration = durationInput.value.trim() || 'Keine Dauer';
+      current.description = descriptionInput.value.trim() || 'Keine Beschreibung';
+      current.topics = topicsInput.value.split('\n').map(t => t.trim()).filter(Boolean);
+
+      renderCards();
+      showDetails(selectedIndex);
+      updateTopicFilter();
+    });
+
+    resetTrainingBtn.addEventListener('click', () => {
+      trainings[selectedIndex] = JSON.parse(JSON.stringify(originalTrainings[selectedIndex]));
+      renderCards();
+      showDetails(selectedIndex);
+      updateTopicFilter();
+    });
+
+    imageFileInput.addEventListener('change', event => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = e => {
+        trainings[selectedIndex].image = String(e.target.result || '');
+        imageInput.value = '';
+        renderCards();
+        showDetails(selectedIndex);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function eventsToText(events) {
+      return events.map(ev => `${ev.day} | ${ev.time} | ${ev.title} | ${ev.room} | ${ev.topic}`).join('\n');
+    }
+
+    function parseCalendarText(text) {
+      return text
+        .split('\n')
+        .map(line => line.trim())
+        .filter(Boolean)
+        .map(line => {
+          const parts = line.split('|').map(part => part.trim());
+          return {
+            day: parts[0] || 'Montag',
+            time: parts[1] || 'Uhrzeit offen',
+            title: parts[2] || 'Titel offen',
+            room: parts[3] || 'Raum offen',
+            topic: parts[4] || 'Allgemein'
+          };
+        });
+    }
+
+    function updateTopicFilter() {
+      const topics = [...new Set(calendarEvents.map(ev => ev.topic).filter(Boolean))].sort();
+      const currentValue = topicFilter.value;
+      topicFilter.innerHTML = '<option value="alle">Alle Themen</option>' + topics.map(topic => `<option value="${escapeHtml(topic)}">${escapeHtml(topic)}</option>`).join('');
+      if (topics.includes(currentValue)) topicFilter.value = currentValue;
+    }
+
+    function renderSummary(filtered) {
+      const total = filtered.length;
+      const daysToShow = dayFilter.value === 'alle' ? weekdays : [dayFilter.value];
+      summaryBar.innerHTML = `
+        <div class="summary-card"><div class="number">${total}</div><div class="label">Sichtbare Termine</div></div>
+        ${daysToShow.map(day => {
+          const count = filtered.filter(ev => ev.day === day).length;
+          return `<div class="summary-card"><div class="number">${count}</div><div class="label">${day}</div></div>`;
+        }).join('')}
+      `;
+    }
+
+    function renderCalendar() {
+      const search = searchInput.value.trim().toLowerCase();
+      const selectedDay = dayFilter.value;
+      const selectedTopic = topicFilter.value;
+
+      const filtered = calendarEvents.filter(ev => {
+        const matchesSearch = !search || [ev.day, ev.time, ev.title, ev.room, ev.topic].join(' ').toLowerCase().includes(search);
+        const matchesDay = selectedDay === 'alle' || ev.day === selectedDay;
+        const matchesTopic = selectedTopic === 'alle' || ev.topic === selectedTopic;
+        return matchesSearch && matchesDay && matchesTopic;
+      });
+
+      const visibleDays = selectedDay === 'alle' ? weekdays : [selectedDay];
+      calendarGrid.style.gridTemplateColumns = `repeat(${visibleDays.length}, minmax(220px, 1fr))`;
+
+      calendarGrid.innerHTML = visibleDays.map(day => {
+        const dayEvents = filtered.filter(ev => ev.day === day);
+        return `
+          <div class="day-column">
+            <h3>${day}</h3>
+            ${dayEvents.length ? dayEvents.map(ev => `
+              <div class="event">
+                <strong>${escapeHtml(ev.time)}</strong>
+                ${escapeHtml(ev.title)}
+                <div class="meta">${escapeHtml(ev.room)}</div>
+                <div class="tag">${escapeHtml(ev.topic)}</div>
+              </div>
+            `).join('') : '<div class="small-note">Keine Termine im aktuellen Filter.</div>'}
+          </div>
+        `;
+      }).join('');
+
+      renderSummary(filtered);
+    }
+
+    saveCalendarBtn.addEventListener('click', () => {
+      const parsed = parseCalendarText(calendarInput.value);
+      calendarEvents.length = 0;
+      parsed.forEach(item => calendarEvents.push(item));
+      updateTopicFilter();
+      renderCalendar();
+    });
+
+    resetCalendarBtn.addEventListener('click', () => {
+      calendarEvents.length = 0;
+      originalCalendarEvents.forEach(item => calendarEvents.push(JSON.parse(JSON.stringify(item))));
+      calendarInput.value = eventsToText(calendarEvents);
+      updateTopicFilter();
+      renderCalendar();
+    });
+
+    searchInput.addEventListener('input', renderCalendar);
+    dayFilter.addEventListener('change', renderCalendar);
+    topicFilter.addEventListener('change', renderCalendar);
+
+    loadDemoBtn.addEventListener('click', () => {
+      const topics = ['Sales', 'Communication', 'Product', 'Workshop', 'Strategy', 'Leadership', 'Customer Care', 'Service'];
+      const rooms = ['Raum A101', 'Raum A102', 'Raum B201', 'Raum B204', 'Raum C110', 'Raum D301', 'Raum E210'];
+      const generated = [];
+
+      weekdays.forEach((day, dayIndex) => {
+        for (let i = 0; i < 20; i++) {
+          const startHour = 8 + (i % 10);
+          const startMinute = i % 2 === 0 ? '00' : '30';
+          const endHour = startMinute === '00' ? startHour + 1 : startHour + 2;
+          const endMinute = startMinute;
+          const topic = topics[(i + dayIndex) % topics.length];
+          generated.push({
+            day,
+            time: `${String(startHour).padStart(2, '0')}:${startMinute} – ${String(endHour).padStart(2, '0')}:${endMinute}`,
+            title: `${topic} Session ${i + 1}`,
+            room: rooms[(i + dayIndex) % rooms.length],
+            topic
+          });
+        }
+      });
+
+      calendarEvents.length = 0;
+      generated.forEach(item => calendarEvents.push(item));
+      calendarInput.value = eventsToText(calendarEvents);
+      updateTopicFilter();
+      renderCalendar();
+    });
+
+    renderCards();
+    showDetails(selectedIndex);
+    calendarInput.value = eventsToText(calendarEvents);
+    updateTopicFilter();
+    renderCalendar();
+  </script>
+</body>
+</html>
